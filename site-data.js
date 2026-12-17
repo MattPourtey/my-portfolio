@@ -16,7 +16,7 @@
 
 window.SITE = {
   draft: false,
-  updated: "Nov 2026",
+  updated: "Dec 2026",
 
   person: {
     name: "Matt Pourteymaur",
@@ -35,7 +35,7 @@ window.SITE = {
    // resume: "",   // e.g. "assets/Matt-Pourteymaur-Resume.pdf"
     linkedin: "https://www.linkedin.com/in/mattpourtey/", // e.g. "https://www.linkedin.com/in/your-handle"
     github: "https://github.com/MattPourtey",
-    email: "",    // a professional address, e.g. matt@mattpourtey.com
+    email: "Matthew.Pourteymaur@gmail.com",
     source: "https://github.com/MattPourtey/my-portfolio"
   },
 
