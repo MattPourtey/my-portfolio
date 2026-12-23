@@ -8,9 +8,14 @@
                      see where they go. Set to false before you share the
                      site; anything still missing is hidden instead.
    - Project status:  "active" | "building" | "planning" | "shipped"
+                     | "completed"
    - Roadmap status:  "reached" | "current" | "progress" | "next"
                       | "planned" | "destination"
    - Wrap words in *asterisks* to color them with the accent.
+   - Blog post on a project: add  id: "short-name"  and
+     post: { title, date, body: ["paragraph", "paragraph"] }.
+     The card shows the summary with a "Read more" button, and
+     mattpourtey.com/#short-name opens the post directly.
    - Hide a project without deleting it: add  hide: true
    ===================================================================== */
 
@@ -50,7 +55,7 @@ window.SITE = {
   // "Now" strip under the hero
   now: [
     { label: "Studying", text: "CCNA: routing, switching, and subnetting" },
-    { label: "Building", text: "A Wazuh SIEM lab and an always-on Nextcloud" },
+    { label: "Building", text: "A Wazuh SIEM lab" },
     { label: "Exploring", text: "Frigate NVR and face recognition on a Pi camera" }
   ],
 
@@ -77,21 +82,32 @@ window.SITE = {
         edge: { name: "ISP gateway", sub: "DHCP reservations" },
         core: { name: "HPE OfficeConnect 1820", sub: "24-port PoE+ managed switch" },
         nodes: [
-          { name: "Dell OptiPlex 3080", sub: "Proxmox · always-on · 32 GB", items: ["Immich", "Pi-hole (LXC)", "Kali Linux VM", "Nextcloud (moving here)"] },
+          { name: "Dell OptiPlex 3080", sub: "Proxmox · always-on · 32 GB", items: ["Immich", "Pi-hole (LXC)", "Kali Linux VM"] },
           { name: "HPE DL380 G7", sub: "Proxmox · on-demand", items: ["Heavy lab workloads", "Powered up as needed"] },
           { name: "Raspberry Pi 3B+", sub: "Edge · camera", items: ["Front-door stream", "Feeds Frigate NVR"] }
         ]
       }
     },
     {
+      id: "immich",
       title: "Self-hosted cloud: Nextcloud + Immich",
-      status: "building",
+      status: "completed",
       category: "Infrastructure",
       summary:
-        "Replacing paid cloud storage with my own. Immich already backs up photos from my phone. Nextcloud ran on the DL380 G7, but that server draws too much power to leave on 24/7, so it's moving to the low-power OptiPlex.",
-      next: "Add a 1 TB SSD for photo storage",
+        "I set out to run my own cloud and got Nextcloud working. Then I realized all I really needed was a backup of my photos and videos.",
       stack: ["Nextcloud", "Immich", "Docker", "Proxmox VE"],
-      links: {}
+      links: {},
+      post: {
+        title: "Why I went with Immich over Nextcloud",
+        date: "December 2026",
+        body: [
+          "This project started as a way to replace paid cloud storage with something I run myself. Nextcloud was the obvious place to start, and I got it up and running on my homelab.",
+          "Once it was working, I found that I didn't need everything it offered. What I actually wanted was a backup of my photos and videos.",
+          "Immich did exactly that. It backs up the photos and videos from my phone to a server in my house.",
+          "I also liked the layout much better. It closely resembles Google Photos, so it felt familiar right away.",
+          "My takeaway is to figure out what you need before you pick the tool. Nextcloud does a lot more, but Immich fit the job I had. I'm calling this one completed."
+        ]
+      }
     },
     {
       title: "SIEM lab with Wazuh",

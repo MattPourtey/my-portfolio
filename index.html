@@ -191,6 +191,17 @@ svg.i{width:16px;height:16px;flex:none}
 .proj-next b{flex:none;color:var(--accent);font-weight:500}
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
 .tags li{padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font:12px/1 var(--mono);color:var(--fg-dim)}
+.proj[id]{scroll-margin-top:78px}
+.proj:has(.post[open]){grid-column:1/-1}
+.post summary{display:inline-flex;align-items:center;min-height:32px;font:500 13px var(--mono);color:var(--accent);cursor:pointer;list-style:none}
+.post summary::-webkit-details-marker{display:none}
+.post summary::after{content:"Read more \2193"}
+.post[open] summary::after{content:"Show less \2191"}
+.post summary:hover{text-decoration:underline;text-underline-offset:3px}
+.post-body{max-width:66ch;padding:10px 0 8px}
+.post-body h4{margin:0;font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.25;color:var(--fg)}
+.post-date{margin:6px 0 0;font:500 12.5px var(--mono);color:var(--fg-faint)}
+.post-body p:not(.post-date){margin:14px 0 0;line-height:1.65;color:var(--fg-dim)}
 .proj-links{display:flex;flex-wrap:wrap;gap:16px}
 .tlink{display:inline-flex;align-items:center;gap:5px;font:500 13px var(--mono);color:var(--accent);text-decoration:none}
 .tlink:hover{text-decoration:underline;text-underline-offset:3px}
@@ -367,7 +378,7 @@ svg.i{width:16px;height:16px;flex:none}
   </section>
 
   <section class="now" aria-label="What I'm working on now">
-    <div class="wrap" id="now"><div class="now-head"><span class="now-title"><i class="led st-ok pulse"></i>Now</span><span class="now-upd">updated Dec 2026</span></div><div class="now-item"><div class="now-label">Studying</div><div class="now-text">CCNA: routing, switching, and subnetting</div></div><div class="now-item"><div class="now-label">Building</div><div class="now-text">A Wazuh SIEM lab and an always-on Nextcloud</div></div><div class="now-item"><div class="now-label">Exploring</div><div class="now-text">Frigate NVR and face recognition on a Pi camera</div></div></div>
+    <div class="wrap" id="now"><div class="now-head"><span class="now-title"><i class="led st-ok pulse"></i>Now</span><span class="now-upd">updated Dec 2026</span></div><div class="now-item"><div class="now-label">Studying</div><div class="now-text">CCNA: routing, switching, and subnetting</div></div><div class="now-item"><div class="now-label">Building</div><div class="now-text">A Wazuh SIEM lab</div></div><div class="now-item"><div class="now-label">Exploring</div><div class="now-text">Frigate NVR and face recognition on a Pi camera</div></div></div>
   </section>
 
   <section class="section" id="projects" aria-labelledby="projects-h">
@@ -378,9 +389,9 @@ svg.i{width:16px;height:16px;flex:none}
           <h2 class="h2" id="projects-h">Project dashboard</h2>
           <p class="sec-lead">What I'm building outside of work, with live status. Most of it runs on my own hardware at home.</p>
         </div>
-        <div class="seg" id="proj-filter" role="group" aria-label="Filter projects by status"><button type="button" data-f="all" aria-pressed="true">All <span class="n">5</span></button><button type="button" data-f="active" aria-pressed="false"><i class="led st-ok"></i>Active <span class="n">1</span></button><button type="button" data-f="building" aria-pressed="false"><i class="led st-warn"></i>Building <span class="n">4</span></button></div>
+        <div class="seg" id="proj-filter" role="group" aria-label="Filter projects by status"><button type="button" data-f="all" aria-pressed="true">All <span class="n">5</span></button><button type="button" data-f="active" aria-pressed="false"><i class="led st-ok"></i>Active <span class="n">1</span></button><button type="button" data-f="building" aria-pressed="false"><i class="led st-warn"></i>Building <span class="n">3</span></button><button type="button" data-f="completed" aria-pressed="false"><i class="led st-acc"></i>Completed <span class="n">1</span></button></div>
       </div>
-      <div class="grid" id="proj-grid"><article class="proj proj--feat"><div class="proj-body"><div class="proj-top"><span class="pill st-ok"><i class="led pulse"></i>Active</span><span class="proj-cat">Infrastructure</span></div><h3>Homelab: two-node Proxmox</h3><p class="proj-sum">My test bench for everything I want to run in production someday. Two Proxmox nodes on a managed PoE+ switch, with containers, monitoring, and remote access over a Tailscale tailnet.</p><ul class="proj-hl"><li>Prometheus and Grafana dashboards for node and service health</li><li>Offsite replication with GPG-encrypted backups</li><li>DHCP reservations and a written network manifest for every device</li><li>Nodes managed over SSH with key-based auth</li></ul><div class="proj-foot"><p class="proj-next"><b>next →</b><span>Segment the lab into VLANs on the HPE switch</span></p><ul class="tags"><li>Proxmox VE</li><li>Docker</li><li>Portainer</li><li>LXC</li><li>Prometheus</li><li>Grafana</li><li>Tailscale</li><li>Pi-hole</li></ul></div></div><div class="topo" aria-label="Homelab network diagram"><div class="topo-head"><b>Tailscale tailnet</b><span>remote access to every node</span></div><div class="topo-center"><div class="topo-box">ISP gateway<small>DHCP reservations</small></div><span class="topo-link"></span><div class="topo-box">HPE OfficeConnect 1820<small>24-port PoE+ managed switch</small></div><span class="topo-link"></span></div><div class="topo-nodes"><div class="topo-node"><div class="topo-box">Dell OptiPlex 3080<small>Proxmox · always-on · 32 GB</small><ul><li>Immich</li><li>Pi-hole (LXC)</li><li>Kali Linux VM</li><li>Nextcloud (moving here)</li></ul></div></div><div class="topo-node"><div class="topo-box">HPE DL380 G7<small>Proxmox · on-demand</small><ul><li>Heavy lab workloads</li><li>Powered up as needed</li></ul></div></div><div class="topo-node"><div class="topo-box">Raspberry Pi 3B+<small>Edge · camera</small><ul><li>Front-door stream</li><li>Feeds Frigate NVR</li></ul></div></div></div></div></article><article class="proj"><div class="proj-body"><div class="proj-top"><span class="pill st-warn"><i class="led"></i>Building</span><span class="proj-cat">Infrastructure</span></div><h3>Self-hosted cloud: Nextcloud + Immich</h3><p class="proj-sum">Replacing paid cloud storage with my own. Immich already backs up photos from my phone. Nextcloud ran on the DL380 G7, but that server draws too much power to leave on 24/7, so it's moving to the low-power OptiPlex.</p><div class="proj-foot"><p class="proj-next"><b>next →</b><span>Add a 1 TB SSD for photo storage</span></p><ul class="tags"><li>Nextcloud</li><li>Immich</li><li>Docker</li><li>Proxmox VE</li></ul></div></div></article><article class="proj"><div class="proj-body"><div class="proj-top"><span class="pill st-warn"><i class="led"></i>Building</span><span class="proj-cat">Security</span></div><h3>SIEM lab with Wazuh</h3><p class="proj-sum">A security monitoring lab: Wazuh collects and analyzes logs from my lab hosts, and a Kali Linux VM gives me something realistic to test against.</p><div class="proj-foot"><p class="proj-next"><b>next →</b><span>Get agents reporting from every lab node</span></p><ul class="tags"><li>Wazuh</li><li>Kali Linux</li><li>Proxmox VE</li></ul></div></div></article><article class="proj"><div class="proj-body"><div class="proj-top"><span class="pill st-warn"><i class="led"></i>Building</span><span class="proj-cat">Security</span></div><h3>Front-door camera with face recognition</h3><p class="proj-sum">A Raspberry Pi 3B+ streams the front-door camera to Frigate NVR on the homelab, which handles object detection and face recognition locally. No cloud subscription.</p><div class="proj-foot"><p class="proj-next"><b>next →</b><span>Finish face recognition setup in Frigate</span></p><ul class="tags"><li>Raspberry Pi</li><li>Frigate</li><li>Docker</li></ul></div></div></article><article class="proj"><div class="proj-body"><div class="proj-top"><span class="pill st-warn"><i class="led"></i>Building</span><span class="proj-cat">Automation</span></div><h3>Recruiter inbox tracker</h3><p class="proj-sum">An n8n workflow that picks recruiter emails out of my inbox and logs the company, role, and contact to a Google Sheet, so no lead slips through.</p><div class="proj-foot"><ul class="tags"><li>n8n</li><li>Gmail</li><li>Google Sheets</li></ul></div></div></article></div>
+      <div class="grid" id="proj-grid"><article class="proj proj--feat"><div class="proj-body"><div class="proj-top"><span class="pill st-ok"><i class="led pulse"></i>Active</span><span class="proj-cat">Infrastructure</span></div><h3>Homelab: two-node Proxmox</h3><p class="proj-sum">My test bench for everything I want to run in production someday. Two Proxmox nodes on a managed PoE+ switch, with containers, monitoring, and remote access over a Tailscale tailnet.</p><ul class="proj-hl"><li>Prometheus and Grafana dashboards for node and service health</li><li>Offsite replication with GPG-encrypted backups</li><li>DHCP reservations and a written network manifest for every device</li><li>Nodes managed over SSH with key-based auth</li></ul><div class="proj-foot"><p class="proj-next"><b>next →</b><span>Segment the lab into VLANs on the HPE switch</span></p><ul class="tags"><li>Proxmox VE</li><li>Docker</li><li>Portainer</li><li>LXC</li><li>Prometheus</li><li>Grafana</li><li>Tailscale</li><li>Pi-hole</li></ul></div></div><div class="topo" aria-label="Homelab network diagram"><div class="topo-head"><b>Tailscale tailnet</b><span>remote access to every node</span></div><div class="topo-center"><div class="topo-box">ISP gateway<small>DHCP reservations</small></div><span class="topo-link"></span><div class="topo-box">HPE OfficeConnect 1820<small>24-port PoE+ managed switch</small></div><span class="topo-link"></span></div><div class="topo-nodes"><div class="topo-node"><div class="topo-box">Dell OptiPlex 3080<small>Proxmox · always-on · 32 GB</small><ul><li>Immich</li><li>Pi-hole (LXC)</li><li>Kali Linux VM</li></ul></div></div><div class="topo-node"><div class="topo-box">HPE DL380 G7<small>Proxmox · on-demand</small><ul><li>Heavy lab workloads</li><li>Powered up as needed</li></ul></div></div><div class="topo-node"><div class="topo-box">Raspberry Pi 3B+<small>Edge · camera</small><ul><li>Front-door stream</li><li>Feeds Frigate NVR</li></ul></div></div></div></div></article><article class="proj" id="immich"><div class="proj-body"><div class="proj-top"><span class="pill st-acc"><i class="led"></i>Completed</span><span class="proj-cat">Infrastructure</span></div><h3>Self-hosted cloud: Nextcloud + Immich</h3><p class="proj-sum">I set out to run my own cloud and got Nextcloud working. Then I realized all I really needed was a backup of my photos and videos.</p><details class="post"><summary aria-label="Read more: Why I went with Immich over Nextcloud"></summary><div class="post-body"><h4>Why I went with Immich over Nextcloud</h4><p class="post-date">December 2026</p><p>This project started as a way to replace paid cloud storage with something I run myself. Nextcloud was the obvious place to start, and I got it up and running on my homelab.</p><p>Once it was working, I found that I didn't need everything it offered. What I actually wanted was a backup of my photos and videos.</p><p>Immich did exactly that. It backs up the photos and videos from my phone to a server in my house.</p><p>I also liked the layout much better. It closely resembles Google Photos, so it felt familiar right away.</p><p>My takeaway is to figure out what you need before you pick the tool. Nextcloud does a lot more, but Immich fit the job I had. I'm calling this one completed.</p></div></details><div class="proj-foot"><ul class="tags"><li>Nextcloud</li><li>Immich</li><li>Docker</li><li>Proxmox VE</li></ul></div></div></article><article class="proj"><div class="proj-body"><div class="proj-top"><span class="pill st-warn"><i class="led"></i>Building</span><span class="proj-cat">Security</span></div><h3>SIEM lab with Wazuh</h3><p class="proj-sum">A security monitoring lab: Wazuh collects and analyzes logs from my lab hosts, and a Kali Linux VM gives me something realistic to test against.</p><div class="proj-foot"><p class="proj-next"><b>next →</b><span>Get agents reporting from every lab node</span></p><ul class="tags"><li>Wazuh</li><li>Kali Linux</li><li>Proxmox VE</li></ul></div></div></article><article class="proj"><div class="proj-body"><div class="proj-top"><span class="pill st-warn"><i class="led"></i>Building</span><span class="proj-cat">Security</span></div><h3>Front-door camera with face recognition</h3><p class="proj-sum">A Raspberry Pi 3B+ streams the front-door camera to Frigate NVR on the homelab, which handles object detection and face recognition locally. No cloud subscription.</p><div class="proj-foot"><p class="proj-next"><b>next →</b><span>Finish face recognition setup in Frigate</span></p><ul class="tags"><li>Raspberry Pi</li><li>Frigate</li><li>Docker</li></ul></div></div></article><article class="proj"><div class="proj-body"><div class="proj-top"><span class="pill st-warn"><i class="led"></i>Building</span><span class="proj-cat">Automation</span></div><h3>Recruiter inbox tracker</h3><p class="proj-sum">An n8n workflow that picks recruiter emails out of my inbox and logs the company, role, and contact to a Google Sheet, so no lead slips through.</p><div class="proj-foot"><ul class="tags"><li>n8n</li><li>Gmail</li><li>Google Sheets</li></ul></div></div></article></div>
     </div>
   </section>
 
@@ -543,9 +554,10 @@ svg.i{width:16px;height:16px;flex:none}
     active:   { label: "Active",   cls: "st-ok",   pulse: true },
     building: { label: "Building", cls: "st-warn" },
     planning: { label: "Planning", cls: "st-idle" },
-    shipped:  { label: "Shipped",  cls: "st-acc" }
+    shipped:  { label: "Shipped",  cls: "st-acc" },
+    completed: { label: "Completed", cls: "st-acc" }
   };
-  var ORDER = ["active", "building", "planning", "shipped"];
+  var ORDER = ["active", "building", "planning", "shipped", "completed"];
   var projects = (S.projects || []).filter(function (p) { return !p.hide; });
   var filter = "all";
   try { var f = localStorage.getItem("mp-filter"); if (f) filter = f; } catch (e) {}
@@ -567,6 +579,16 @@ svg.i{width:16px;height:16px;flex:none}
       }).join("") + "</div></div>";
   }
 
+  function post(p) {
+    var b = p.post;
+    if (!b) return "";
+    return '<details class="post"><summary aria-label="Read more: ' + esc(b.title) + '"></summary><div class="post-body">' +
+      "<h4>" + esc(b.title) + "</h4>" +
+      (b.date ? '<p class="post-date">' + esc(b.date) + "</p>" : "") +
+      (b.body || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
+      "</div></details>";
+  }
+
   function card(p) {
     var links = p.links || {};
     var linkHtml = "";
@@ -578,6 +600,7 @@ svg.i{width:16px;height:16px;flex:none}
         (p.image ? '<img class="proj-img" src="' + esc(p.image) + '" alt="" loading="lazy">' : "") +
         "<h3>" + esc(p.title) + "</h3>" +
         '<p class="proj-sum">' + esc(p.summary) + "</p>" +
+        post(p) +
         (p.highlights && p.highlights.length ? '<ul class="proj-hl">' + p.highlights.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul>" : "") +
         '<div class="proj-foot">' +
           (p.next ? '<p class="proj-next"><b>next &rarr;</b><span>' + esc(p.next) + "</span></p>" : "") +
@@ -586,7 +609,7 @@ svg.i{width:16px;height:16px;flex:none}
         "</div>" +
       "</div>";
     var feat = p.featured && p.diagram;
-    return '<article class="proj' + (feat ? " proj--feat" : "") + '">' + body + (feat ? topo(p.diagram) : "") + "</article>";
+    return '<article class="proj' + (feat ? " proj--feat" : "") + '"' + (p.id ? ' id="' + esc(p.id) + '"' : "") + ">" + body + (feat ? topo(p.diagram) : "") + "</article>";
   }
 
   function renderFilter() {
@@ -612,6 +635,17 @@ svg.i{width:16px;height:16px;flex:none}
     renderFilter(); renderProjects();
   });
   renderFilter(); renderProjects();
+
+  // mattpourtey.com/#project-id opens that project's post
+  function openFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!projects.some(function (p) { return p.id === id && p.post; })) return;
+    if (!$(id)) { filter = "all"; renderFilter(); renderProjects(); }
+    $(id).querySelector(".post").open = true;
+    $(id).scrollIntoView();
+  }
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
 
   /* ---------- experience ---------- */
   $("jobs").innerHTML = (S.experience || []).map(function (j) {
@@ -742,6 +776,8 @@ svg.i{width:16px;height:16px;flex:none}
     "<span>updated " + esc(S.updated) + "</span>";
 })();
 </script>
+
+
 
 
 
