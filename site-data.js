@@ -26,9 +26,9 @@ window.SITE = {
     focus: "IT infrastructure",
     photo: "headshot.jpg", // square crop works best
     headline:
-      "IT support technician in Las Vegas, building toward *data center and network engineering*.",
+      "*Data center and network technician* in Las Vegas.",
     intro:
-      "I support end users, hardware, and network equipment across multiple sites. After hours I run a two-node Proxmox homelab, study for the CCNA, and turn what I learn into working systems."
+      "I've worked in a live data center, in structured cabling, and in 24/7 enterprise support. After hours I run a two-node Proxmox homelab, study for the CCNA, and turn what I learn into working systems."
   },
 
   links: {
@@ -42,7 +42,7 @@ window.SITE = {
   // Hero terminal card
   terminal: [
     { cmd: "whoami", out: "matt pourteymaur" },
-    { cmd: "cat role.txt", out: "IT Support Technician · Las Vegas" },
+    { cmd: "cat role.txt", out: "Data Center & Network Technician · Las Vegas" },
     { cmd: "ls certs/", out: "a+  network+  security+  ccna.partial" },
     { cmd: "ping -c1 next-hop", out: "data center & network ops: *reachable*" }
   ],
@@ -122,28 +122,34 @@ window.SITE = {
       next: "",
       stack: ["n8n", "Gmail", "Google Sheets"],
       links: {}
+    }
+  ],
+
+  // Newest first.
+  experience: [
+    {
+      title: "Field Technician II, data center",
+      org: "Astreya",
+      dates: "Nov 2026 to Dec 2026",
+      detail: "Ran and dressed fiber and copper through cable tray in a live 24/7 colocation facility."
     },
     {
-      title: "KinWire IT",
-      hide: true,
-      status: "planning",
-      category: "Business",
-      summary:
-        "A small IT services business I'm planning for independent Las Vegas restaurants, bars, and food trucks, built around PCI-minded network segmentation and dependable POS support.",
-      next: "Business plan sessions with a SCORE mentor",
-      stack: ["Networking", "PCI DSS", "POS"],
-      links: {}
+      title: "POS/IT Support Specialist",
+      org: "Caesars Entertainment",
+      dates: "Sep 2025 to Nov 2026",
+      detail: "Deployed 500+ networked POS terminals and resolved 1,000+ tickets in a 24/7 operation."
     },
     {
-      title: "Family history timeline",
-      hide: true,
-      status: "active",
-      category: "Web",
-      summary:
-        "An interactive single-page timeline tracing my family across nine generations, built from family records and historical research.",
-      next: "",
-      stack: ["HTML", "CSS", "JavaScript"],
-      links: {}
+      title: "Low Voltage Technician",
+      org: "Dynatel",
+      dates: "Jan 2025 to Jul 2025",
+      detail: "Pulled, terminated, and tested Cat 6a and fiber, and deployed Cisco access points."
+    },
+    {
+      title: "IT Technician",
+      org: "Desert IT Solutions",
+      dates: "Oct 2023 to Oct 2024",
+      detail: "Installed switches, firewalls, and access points, and handled 20 to 30 tickets a week."
     }
   ],
 
@@ -163,14 +169,20 @@ window.SITE = {
     {
       host: "it-support.las-vegas",
       title: "IT Support Technician",
-      detail: "Supporting end users, hardware, and network equipment across multiple sites, from deployment and configuration to ticket resolution.",
-      status: "current"
+      detail: "Supported end users, hardware, and network equipment across multiple sites, from deployment and configuration to ticket resolution.",
+      status: "reached"
+    },
+    {
+      host: "datacenter.las-vegas",
+      title: "Data center field technician",
+      detail: "Fiber and copper runs in a live 24/7 colocation facility.",
+      status: "reached"
     },
     {
       host: "cert.ccna",
       title: "Cisco CCNA",
       detail: "Routing, switching, and subnetting at the depth network teams expect.",
-      status: "progress"
+      status: "current"
     }
   ],
 
